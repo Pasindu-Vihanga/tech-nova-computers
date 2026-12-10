@@ -10,9 +10,7 @@ export function createProduct(req, res){
         return;
     }
 
-    const product = new Product(req.body);
-
-    product.save().then(
+    Product.insertMany(req.body).then(
         ()=>{
             res.json({
                 message: "Product created successfully"

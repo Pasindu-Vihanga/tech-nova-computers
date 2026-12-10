@@ -12,10 +12,11 @@ dotenv.config()
 
 
 const mongoURL = process.env.MONGO_URL
+
 const port = process.env.PORT
 
 mongoose.connect(mongoURL).then(
-    ()=>{
+    () => {
         console.log("Connected to MongoDB Cluster")
     }
 )
@@ -28,50 +29,50 @@ app.use(express.json())
 
 
 app.use(
-(req, res, next)=>{
+    (req, res, next) => {
 
-    const authorizationHeader = req.header("authorization")
+        const authorizationHeader = req.header("authorization")
 
-    if(authorizationHeader != null){
+        if (authorizationHeader != null) {
 
-        const token = authorizationHeader.replace("Bearer ","")
+            const token = authorizationHeader.replace("Bearer ", "")
 
-        jwt.verify(token, process.env.JWT_SECRET,
-            (err, content)=>{
+            jwt.verify(token, process.env.JWT_SECRET,
+                (err, content) => {
 
-                if(content == null){
-                    console.log("invalid token")
+                    if (content == null) {
+                        console.log("invalid token")
 
-                    res.json({
-                        message : "Invalid token"
-                    })
+                        res.json({
+                            message: "Invalid token"
+                        })
 
-               
 
-                }else{
-                    console.log(content)
-                    req.user = content
-                    next()
 
+                    } else {
+                        console.log(content)
+                        req.user = content
+                        next()
+
+                    }
                 }
-            }
-        )
+            )
 
-    }else{
-        next()
-    }
-    
-
-})
+        } else {
+            next()
+        }
 
 
-
-app.use("/api/users",userRouter)
-app.use("/api/products",productRouter)
+    })
 
 
-app.listen(5000,
-    ()=>{
+
+app.use("/api/users", userRouter)
+app.use("/api/products", productRouter)
+
+
+app.listen(5001,
+    () => {
         console.log("Server is running")
     }
 )

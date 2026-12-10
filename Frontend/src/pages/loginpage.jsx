@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom"
 import { useState } from "react"
-import { EyeIcon, EyeSlashIcon, EnvelopeIcon, LockClosedIcon} from "@heroicons/react/24/outline"
+import { EyeIcon, EyeSlashIcon, EnvelopeIcon, LockClosedIcon } from "@heroicons/react/24/outline"
 import axios from "axios"
 import { toast } from "react-hot-toast"
 
@@ -17,11 +17,15 @@ export default function LoginPage() {
     console.log("Password:", password);
 
     try {
-      const res = await axios.post(import.meta.env.VITE_BACKEND_URL + "/users/login", { 
-      email: email,
-      password: password, });
-     
+      const res = await axios.post(import.meta.env.VITE_BACKEND_URL + "/users/login", {
+        email: email,
+        password: password,
+      });
+
       console.log(res)
+
+      localStorage.setItem("token", res.data.token);
+
 
       if (res.data.role == "admin") {
         //window.location.href = "/admin";
@@ -32,7 +36,7 @@ export default function LoginPage() {
       }
 
       toast.success("Login successful! Welcome back.");
-      
+
     } catch (error) {
       console.log("error during login:");
       console.error(error);
@@ -49,7 +53,7 @@ export default function LoginPage() {
     <div className="w-full h-screen bg-[url('/bg.jpg')] bg-cover bg-center bg-no-repeat flex">
 
       {/* Left Panel */}
-      <div className="w-[50%] h-full bg-[#071927]/60 flex items-center justify-center flex-col gap-6 px-16">
+      <div className="w-[50%] h-full bg-accent/60 flex items-center justify-center flex-col gap-6 px-16">
         <h1 className="text-5xl text-white font-bold leading-tight text-center drop-shadow-lg">
           Powering Sri Lanka with Technology
         </h1>
@@ -60,7 +64,7 @@ export default function LoginPage() {
 
       {/* Right Panel — Glass Card */}
       <div className="w-[50%] h-full flex items-center justify-center">
-        <div className="w-[420px] bg-white/10 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/20 px-10 py-12 flex flex-col items-center gap-3">
+        <div className="w-105 bg-white/10 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/20 px-10 py-12 flex flex-col items-center gap-3">
 
           {/* Logo */}
           <img src="/new1.png" alt="Logo" className="w-36 h-36 object-contain rounded-2xl drop-shadow-xl" />

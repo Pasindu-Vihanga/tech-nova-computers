@@ -1,6 +1,8 @@
 import User from "../models/User.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import dotenv from "dotenv";
+dotenv.config()
 
 export function createUser(req, res){
     const data = req.body
@@ -72,7 +74,7 @@ export  function loginUser(req, res){
 }
 
 export function isAdmin(req){
-    if(req.user.role == null){
+    if(req.user == null || req.user.role == null){
         return false;
     }
     
